@@ -1,0 +1,1503 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Incentivo Whirlpool × TOMEBAMBA — Sorteo Moto DIAVOLO 250 NEGRA</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:ital,wght@0,700;0,800;0,900;1,800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Montserrat', 'sans-serif'],
+          },
+          colors: {
+            carbon: '#090A0F',
+            panel: '#12141D',
+            panelLight: '#181B26',
+            gold: {
+              400: '#FFD53D',
+              500: '#FFC700',
+              600: '#F59E0B',
+              700: '#D97706',
+            },
+            whirlpool: {
+              blue: '#004F9F',
+              light: '#0073E6',
+            }
+          },
+          boxShadow: {
+            'gold-glow': '0 0 35px rgba(255, 199, 0, 0.25)',
+            'gold-strong': '0 0 50px rgba(255, 199, 0, 0.45)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Scrollbar & Subtle Effects */
+    body {
+      background-color: #090A0F;
+      color: #FFFFFF;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 18% 15%, rgba(255, 199, 0, 0.08) 0%, transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(0, 79, 159, 0.12) 0%, transparent 45%),
+        linear-gradient(180deg, #090A0F 0%, #0D0F17 100%);
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #090A0F;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #272B3B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #FFC700;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #FFF2B2 0%, #FFC700 45%, #F59E0B 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-border-subtle {
+      border: 1px solid rgba(255, 199, 0, 0.22);
+    }
+
+    .gold-border-active {
+      border: 1px solid rgba(255, 199, 0, 0.65);
+    }
+
+    /* Pointer physical bounce animation */
+    @keyframes pointerTick {
+      0% { transform: translateX(-50%) rotate(0deg); }
+      35% { transform: translateX(-50%) rotate(-24deg); }
+      100% { transform: translateX(-50%) rotate(0deg); }
+    }
+    .pointer-bounce {
+      animation: pointerTick 0.11s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Subtle pulse for Spin Button */
+    @keyframes pulseGold {
+      0%, 100% { box-shadow: 0 0 22px rgba(255, 199, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.4); }
+      50% { box-shadow: 0 0 42px rgba(255, 199, 0, 0.65), inset 0 1px 0 rgba(255,255,255,0.6); }
+    }
+    .btn-spin-glow:not(:disabled) {
+      animation: pulseGold 2.4s infinite ease-in-out;
+    }
+
+    /* Modal Backdrop Fade */
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.92) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal-pop {
+      animation: modalPop 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-gold-500 selection:text-carbon">
+
+  <!-- Confetti Overlay Canvas (Hidden until celebration) -->
+  <canvas id="confettiCanvas" class="fixed inset-0 pointer-events-none z-50 hidden"></canvas>
+
+  <!-- INSTITUTIONAL HEADER -->
+  <header class="w-full border-b border-gold-500/20 bg-panel/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-[1540px] mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex flex-col lg:flex-row items-center justify-between gap-4">
+      
+      <!-- Brand Logos: WHIRLPOOL × TOMEBAMBA -->
+      <div class="flex items-center gap-3 sm:gap-5 flex-wrap justify-center lg:justify-start">
+        <!-- Whirlpool Stylized Brand Mark -->
+        <div class="relative flex items-center select-none px-2 py-1">
+          <span class="font-display font-extrabold text-2xl sm:text-3xl tracking-tight text-white">Whirlpool</span>
+          <!-- Iconic Golden Ring SVG -->
+          <svg class="w-11 h-11 sm:w-12 sm:h-12 -ml-7 -mt-1 text-gold-500 pointer-events-none" viewBox="0 0 64 64" fill="none">
+            <ellipse cx="34" cy="33" rx="23" ry="11" transform="rotate(-32 34 33)" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="108 16" />
+          </svg>
+        </div>
+
+        <span class="text-gold-500/70 font-display font-black text-xl">×</span>
+
+        <!-- TOMEBAMBA Brand Badge -->
+        <div class="flex items-center gap-2 bg-white/5 border border-white/15 px-3.5 py-1.5 rounded-xl">
+          <div class="w-2.5 h-2.5 rounded-full bg-gold-500 shadow-[0_0_8px_#FFC700]"></div>
+          <span class="font-display font-black text-lg sm:text-xl tracking-wider text-white">TOMEBAMBA</span>
+        </div>
+
+        <div class="hidden xl:block h-7 w-px bg-white/10 mx-1"></div>
+        <span class="hidden xl:inline-block text-xs uppercase tracking-[0.2em] text-gray-400 font-semibold">
+          Sorteo Oficial de Incentivo Comercial
+        </span>
+      </div>
+
+      <!-- Grand Prize Highlight Banner -->
+      <div class="flex items-center gap-3 sm:gap-4 bg-gradient-to-r from-carbon via-[#171923] to-carbon border border-gold-500/40 px-4 py-2 rounded-2xl shadow-gold-glow">
+        <div class="w-10 h-10 rounded-xl bg-gold-500/15 border border-gold-500/40 flex items-center justify-center text-gold-500 shrink-0">
+          <!-- Motorcycle / Trophy Vector Icon -->
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="5.5" cy="17.5" r="3.5" />
+            <circle cx="18.5" cy="17.5" r="3.5" />
+            <path d="M15 6h3l2 5.5" />
+            <path d="M9 17.5h5l3.5-6h-7l-2 3.5H5.5" />
+            <path d="M12 11.5L10 8H7" />
+          </svg>
+        </div>
+        <div>
+          <div class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-gold-400">Gran Premio Oficial</div>
+          <div class="font-display font-black text-sm sm:text-lg tracking-wide text-white leading-tight">
+            1 MOTO <span class="gold-gradient-text">DIAVOLO 250 NEGRA</span>
+          </div>
+        </div>
+        <button onclick="openRulesModal()" class="ml-1 sm:ml-2 px-3 py-2 rounded-xl bg-white/5 hover:bg-gold-500/20 border border-white/10 hover:border-gold-500/50 text-xs font-semibold text-gray-200 hover:text-gold-400 transition flex items-center gap-1.5 shrink-0 cursor-pointer">
+          <svg class="w-4 h-4 text-gold-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span class="hidden sm:inline">Reglas de Campaña</span>
+          <span class="sm:hidden">Reglas</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-[1540px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col gap-5">
+
+    <!-- TOP SELECTOR TABS: TWO SEPARATE OFFICIAL RAFFLES -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-3 sm:gap-4">
+      <button id="tab-vendedores" onclick="switchCategory('vendedores')" class="group relative flex items-center justify-between p-4 rounded-2xl transition-all duration-200 cursor-pointer text-left bg-panel gold-border-active shadow-gold-glow">
+        <div class="flex items-center gap-3.5">
+          <div id="tab-vendedores-icon" class="w-12 h-12 rounded-xl bg-gold-500 text-carbon flex items-center justify-center font-display font-black text-lg shadow-md transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-base sm:text-lg text-white">Sorteo Vendedores</span>
+              <span id="badge-vendedores-active" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-400 border border-gold-500/40">Activo</span>
+            </div>
+            <p id="subtitle-vendedores" class="text-xs sm:text-sm text-gray-400 mt-0.5">16 participantes · 104 cupones totales</p>
+          </div>
+        </div>
+        <div class="text-right hidden sm:block">
+          <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Máx. por vendedor</span>
+          <span class="font-display font-bold text-gold-400 text-sm">Hasta 9 cupones</span>
+        </div>
+      </button>
+
+      <button id="tab-jefes" onclick="switchCategory('jefes')" class="group relative flex items-center justify-between p-4 rounded-2xl transition-all duration-200 cursor-pointer text-left bg-panel/60 border border-white/10 hover:border-gold-500/40">
+        <div class="flex items-center gap-3.5">
+          <div id="tab-jefes-icon" class="w-12 h-12 rounded-xl bg-white/10 text-gray-300 group-hover:text-gold-400 flex items-center justify-center font-display font-black text-lg transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-display font-extrabold text-base sm:text-lg text-white">Sorteo Jefes y Supervisores</span>
+              <span id="badge-jefes-active" class="hidden text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-gold-500/20 text-gold-400 border border-gold-500/40">Activo</span>
+            </div>
+            <p id="subtitle-jefes" class="text-xs sm:text-sm text-gray-400 mt-0.5">7 agencias (6 habilitadas) · 23 cupones totales</p>
+          </div>
+        </div>
+        <div class="text-right hidden sm:block">
+          <span class="text-[11px] uppercase tracking-wider text-gray-400 block">Máx. por agencia</span>
+          <span class="font-display font-bold text-gold-400 text-sm">Hasta 6 cupones</span>
+        </div>
+      </button>
+    </section>
+
+    <!-- WORKSPACE GRID: LEFT WHEEL STAGE (7 cols) + RIGHT TRANSPARENCY PANEL (5 cols) -->
+    <div class="grid grid-cols-1 xl:grid-cols-12 gap-6 items-start">
+
+      <!-- LEFT COLUMN: THE WEIGHTED TOMBOLA WHEEL STAGE -->
+      <section class="xl:col-span-7 bg-panel rounded-3xl gold-border-subtle p-4 sm:p-6 flex flex-col items-center justify-between relative overflow-hidden shadow-2xl">
+        
+        <!-- Decorative Corner Glow -->
+        <div class="absolute -top-24 -left-24 w-64 h-64 bg-gold-500/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -right-24 w-64 h-64 bg-whirlpool-blue/20 rounded-full blur-3xl pointer-events-none"></div>
+
+        <!-- Top Controls Bar -->
+        <div class="w-full flex flex-wrap items-center justify-between gap-2.5 z-10 pb-3 border-b border-white/10">
+          <!-- Distribution Mode Toggle -->
+          <div class="flex items-center bg-carbon p-1 rounded-xl border border-white/10">
+            <button id="mode-interleaved" onclick="setDistributionMode('interleaved')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-gold-500 text-carbon shadow">
+              Intercalado (Tómbola)
+            </button>
+            <button id="mode-grouped" onclick="setDistributionMode('grouped')" class="px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition cursor-pointer">
+              Agrupado
+            </button>
+          </div>
+
+          <!-- Action Controls: Shuffle & Sound -->
+          <div class="flex items-center gap-2">
+            <button id="btn-shuffle" onclick="shuffleWheelSlots()" class="px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 hover:border-gold-500/40 text-xs font-semibold text-white flex items-center gap-1.5 transition cursor-pointer active:scale-95" title="Barajar aleatoriamente el orden de las casillas">
+              <svg class="w-4 h-4 text-gold-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+              </svg>
+              <span>Mezclar Casillas</span>
+            </button>
+
+            <button id="btn-sound" onclick="toggleSound()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-xs font-semibold text-gold-400 flex items-center gap-1.5 transition cursor-pointer" title="Activar o silenciar efectos de sonido">
+              <svg id="icon-sound-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z" />
+              </svg>
+              <svg id="icon-sound-off" class="w-4 h-4 hidden text-gray-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2" />
+              </svg>
+              <span id="label-sound" class="hidden sm:inline">Sonido ON</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Live Current Pointer Readout Banner -->
+        <div class="w-full mt-3 px-4 py-2 rounded-xl bg-carbon/90 border border-white/10 flex items-center justify-between gap-2 z-10">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2 h-2 rounded-full bg-gold-500 animate-ping shrink-0"></span>
+            <span class="text-[11px] uppercase tracking-wider text-gray-400 font-semibold shrink-0">Puntero:</span>
+            <span id="live-pointer-readout" class="font-display font-bold text-xs sm:text-sm text-gold-400 truncate">
+              Listo para girar · 104 casillas en juego
+            </span>
+          </div>
+          <span id="wheel-slot-counter" class="text-[11px] font-bold px-2.5 py-0.5 rounded-md bg-gold-500/15 text-gold-400 border border-gold-500/30 shrink-0">
+            104 CASILLAS
+          </span>
+        </div>
+
+        <!-- CANVAS WHEEL CONTAINER -->
+        <div id="wheelWrapper" class="relative w-full max-w-[640px] aspect-square my-4 flex items-center justify-center select-none">
+          
+          <!-- Outer Ambient Ring Glow -->
+          <div class="absolute inset-2 rounded-full bg-gradient-to-tr from-gold-500/15 via-transparent to-whirlpool-blue/20 blur-xl pointer-events-none"></div>
+
+          <!-- Top Fixed Pointer (Gold & Crimson Mechanical Flapper) -->
+          <div id="wheelPointer" class="absolute -top-2 sm:-top-3 left-1/2 -translate-x-1/2 z-20 origin-top drop-shadow-[0_6px_12px_rgba(0,0,0,0.85)] pointer-events-none">
+            <svg class="w-11 h-14 sm:w-14 sm:h-16" viewBox="0 0 60 72" fill="none">
+              <!-- Outer Gold Bezel -->
+              <path d="M30 70L6 22C2.5 14 8.5 4 18 4H42C51.5 4 57.5 14 54 22L30 70Z" fill="url(#pointerGold)" stroke="#FFFFFF" stroke-width="2.5"/>
+              <!-- Inner Crimson/Ruby Core -->
+              <path d="M30 58L13 22C11 17.5 14.2 12 19.2 12H40.8C45.8 12 49 17.5 47 22L30 58Z" fill="url(#pointerRed)"/>
+              <!-- Pivot Rivet -->
+              <circle cx="30" cy="18" r="5.5" fill="#12141D" stroke="#FFC700" stroke-width="2"/>
+              <defs>
+                <linearGradient id="pointerGold" x1="30" y1="4" x2="30" y2="70" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FFF3B0"/>
+                  <stop offset="0.5" stop-color="#FFC700"/>
+                  <stop offset="1" stop-color="#B45309"/>
+                </linearGradient>
+                <linearGradient id="pointerRed" x1="30" y1="12" x2="30" y2="58" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#EF4444"/>
+                  <stop offset="1" stop-color="#991B1B"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- High-DPI HTML5 Canvas -->
+          <canvas id="wheelCanvas" class="w-full h-full block"></canvas>
+
+          <!-- Center Medallion Button -->
+          <button id="centerSpinBtn" onclick="startSpin()" class="absolute z-20 w-24 h-24 sm:w-32 sm:h-32 rounded-full bg-gradient-to-b from-[#1E2230] via-[#12141D] to-[#090A0F] border-4 border-gold-500 shadow-[0_0_30px_rgba(0,0,0,0.9),0_0_20px_rgba(255,199,0,0.45)] flex flex-col items-center justify-center text-center p-2 cursor-pointer transition-transform hover:scale-105 active:scale-95 disabled:opacity-70 disabled:cursor-not-allowed group">
+            <span class="text-[8px] sm:text-[9px] font-bold tracking-[0.16em] text-gold-400 uppercase leading-tight">Whirlpool ×</span>
+            <span class="text-[8px] sm:text-[9px] font-extrabold tracking-[0.14em] text-white uppercase leading-tight mb-1">Tomebamba</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-gold-500 text-carbon font-display font-black text-[11px] sm:text-xs tracking-wider group-hover:bg-gold-400 transition">
+              GIRAR
+            </span>
+          </button>
+        </div>
+
+        <!-- Primary Spin CTA & Keyboard Shortcut Hint -->
+        <div class="w-full flex flex-col sm:flex-row items-center justify-center gap-3 z-10 pt-2">
+          <button id="mainSpinBtn" onclick="startSpin()" class="btn-spin-glow w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-gold-500 via-gold-400 to-gold-600 hover:from-gold-400 hover:to-gold-500 text-carbon font-display font-black text-base sm:text-lg tracking-wider uppercase flex items-center justify-center gap-3 transition-all cursor-pointer active:scale-98 disabled:opacity-50 disabled:cursor-not-allowed">
+            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/>
+            </svg>
+            <span id="mainSpinBtnText">¡GIRAR RULETA!</span>
+          </button>
+          <span class="text-xs text-gray-400 hidden md:inline-flex items-center gap-1.5">
+            Presiona <kbd class="px-2 py-1 text-[11px] font-semibold text-gold-400 bg-carbon border border-white/15 rounded-lg">Espacio</kbd> para girar
+          </span>
+        </div>
+
+        <!-- Winners History Strip (Appears once at least 1 winner is drawn) -->
+        <div id="winnersHistoryContainer" class="hidden w-full mt-5 pt-4 border-t border-gold-500/25 z-10">
+          <div class="flex items-center justify-between mb-2.5">
+            <span class="text-xs font-display font-bold uppercase tracking-wider text-gold-400 flex items-center gap-1.5">
+              <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/>
+              </svg>
+              Ganadores Seleccionados
+            </span>
+            <button onclick="clearWinnersHistory()" class="text-[11px] text-gray-400 hover:text-red-400 transition cursor-pointer">Limpiar historial</button>
+          </div>
+          <div id="winnersHistoryList" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+        </div>
+      </section>
+
+      <!-- RIGHT COLUMN: REAL-TIME TRANSPARENCY, EDITING & PROBABILITIES PANEL -->
+      <aside class="xl:col-span-5 bg-panel rounded-3xl gold-border-subtle p-4 sm:p-6 flex flex-col gap-4 shadow-2xl">
+        
+        <!-- Panel Header & KPI Pills -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-white/10">
+          <div>
+            <h2 id="panel-title" class="font-display font-extrabold text-lg text-white">Participantes y Cupones</h2>
+            <p class="text-xs text-gray-400">1 cupón = 1 casilla exacta en la ruleta</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <div class="px-3 py-1.5 rounded-xl bg-carbon border border-white/10 text-center">
+              <span class="block text-[10px] uppercase text-gray-400 font-semibold">Habilitados</span>
+              <span id="stat-participants" class="font-display font-extrabold text-sm text-white">16</span>
+            </div>
+            <div class="px-3 py-1.5 rounded-xl bg-gold-500/15 border border-gold-500/40 text-center">
+              <span class="block text-[10px] uppercase text-gold-400 font-semibold">Total Cupones</span>
+              <span id="stat-coupons" class="font-display font-extrabold text-sm text-gold-400">104</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Search & Restore Bar -->
+        <div class="flex items-center gap-2">
+          <div class="relative flex-1">
+            <svg class="w-4 h-4 text-gray-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+            </svg>
+            <input id="searchInput" type="text" oninput="renderParticipantsList()" placeholder="Buscar por nombre o agencia..." class="w-full pl-9 pr-3 py-2 rounded-xl bg-carbon border border-white/10 focus:border-gold-500/60 focus:outline-none text-xs sm:text-sm text-white placeholder-gray-500 transition" />
+          </div>
+
+          <button onclick="restoreOfficialData()" class="px-3 py-2 rounded-xl bg-white/5 hover:bg-gold-500/15 border border-white/10 hover:border-gold-500/40 text-xs font-semibold text-gray-300 hover:text-gold-400 transition shrink-0 flex items-center gap-1.5 cursor-pointer" title="Restaurar los datos oficiales de Whirlpool × Tomebamba">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
+            </svg>
+            <span class="hidden sm:inline">Restaurar</span>
+          </button>
+        </div>
+
+        <!-- Participants Scrollable List -->
+        <div id="participantsList" class="flex flex-col gap-2 max-h-[580px] overflow-y-auto pr-1">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <!-- Footer Verification Note -->
+        <div class="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-gray-400">
+          <span>Suma de probabilidades: <strong class="text-white">100.00%</strong></span>
+          <span class="text-gold-400/90 font-medium">Auditoría en tiempo real</span>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- MODAL 1: WINNER CELEBRATION MODAL -->
+  <div id="winnerModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="animate-modal-pop relative w-full max-w-xl bg-gradient-to-b from-[#171A26] via-[#12141D] to-[#090A0F] border-2 border-gold-500 rounded-3xl p-6 sm:p-8 text-center shadow-gold-strong overflow-hidden">
+      
+      <!-- Top Golden Ray Glow -->
+      <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-48 bg-gold-500/25 blur-3xl pointer-events-none"></div>
+
+      <!-- Trophy Badge -->
+      <div class="relative mx-auto w-20 h-20 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-carbon flex items-center justify-center shadow-[0_0_30px_rgba(255,199,0,0.6)] mb-4">
+        <svg class="w-11 h-11" fill="currentColor" viewBox="0 0 24 24">
+          <path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/>
+        </svg>
+      </div>
+
+      <span class="inline-block px-3.5 py-1 rounded-full bg-gold-500/20 border border-gold-500/50 text-gold-400 font-display font-bold text-xs uppercase tracking-[0.2em] mb-2">
+        ¡Tenemos Ganador Oficial!
+      </span>
+
+      <h2 id="winnerNameDisplay" class="font-display font-black text-2xl sm:text-4xl text-white tracking-tight leading-tight my-2">
+        ANDRADE TOBAR BYRON FABIAN
+      </h2>
+
+      <!-- Agency & Coupon Metadata Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2 my-4">
+        <span id="winnerAgencyDisplay" class="px-3.5 py-1.5 rounded-xl bg-whirlpool-blue text-white font-bold text-xs tracking-wider uppercase shadow">
+          AGENCIA QUITO
+        </span>
+        <span id="winnerTicketDisplay" class="px-3.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-gold-400 font-bold text-xs">
+          Cupón ganador #3 de 9
+        </span>
+        <span id="winnerProbDisplay" class="px-3.5 py-1.5 rounded-xl bg-white/5 border border-white/10 text-gray-300 font-semibold text-xs">
+          Probabilidad: 8.65%
+        </span>
+      </div>
+
+      <!-- Prize Showcase Box -->
+      <div class="my-5 p-4 rounded-2xl bg-carbon/90 border border-gold-500/40 flex flex-col items-center">
+        <span class="text-[11px] uppercase tracking-[0.22em] text-gray-400 font-semibold">Premio Adjudicado</span>
+        <div class="font-display font-black text-xl sm:text-2xl gold-gradient-text mt-0.5">
+          1 MOTO DIAVOLO 250 NEGRA
+        </div>
+        <span class="text-xs text-gray-400 mt-1">Campaña Incentivo Comercial Whirlpool × TOMEBAMBA</span>
+      </div>
+
+      <!-- Modal Action Buttons -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 mt-6">
+        <button onclick="closeWinnerModal(false)" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gold-500 hover:bg-gold-400 text-carbon font-display font-extrabold text-sm tracking-wide transition cursor-pointer shadow-lg">
+          Aceptar y Conservar en Ruleta
+        </button>
+        <button onclick="closeWinnerModal(true)" class="w-full sm:w-auto px-5 py-3 rounded-xl bg-white/5 hover:bg-red-500/20 border border-white/15 hover:border-red-500/50 text-gray-300 hover:text-red-300 font-semibold text-xs sm:text-sm transition cursor-pointer">
+          Excluir Ganador para Próximo Giro
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: CAMPAIGN RULES MODAL -->
+  <div id="rulesModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="animate-modal-pop relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-panel border border-gold-500/40 rounded-3xl p-6 sm:p-8 shadow-2xl">
+      <div class="flex items-start justify-between gap-4 pb-4 border-b border-white/10">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-widest text-gold-400">Bases Oficiales de Campaña</span>
+          <h3 class="font-display font-black text-xl sm:text-2xl text-white mt-0.5">Incentivo Whirlpool × TOMEBAMBA</h3>
+          <p class="text-xs text-gray-400 mt-1">Periodo acumulado: <strong class="text-white">01 Sep – 30 Nov</strong> + Bonus <strong class="text-gold-400">WH Days (17 – 21 Ago)</strong></p>
+        </div>
+        <button onclick="closeRulesModal()" class="p-2 rounded-xl bg-white/5 hover:bg-white/10 text-gray-400 hover:text-white transition cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
+        <!-- Vendedores Rules -->
+        <div class="bg-carbon/80 border border-white/10 rounded-2xl p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-display font-extrabold text-base text-gold-400">1. Vendedores</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-400">Máx. 9 cupones</span>
+          </div>
+          <ul class="text-xs text-gray-300 space-y-2 leading-relaxed">
+            <li class="p-2.5 rounded-xl bg-white/5">
+              <strong class="text-white block">Meta Base (100% Venta $):</strong>
+              +1 cupón inicial. Habilita los cupones adicionales.
+            </li>
+            <li class="p-2.5 rounded-xl bg-white/5">
+              <strong class="text-white block">Sobrecumplimiento Venta $ (máx. +3):</strong>
+              101%–110%: <span class="text-gold-400 font-bold">+1</span> · 111%–120%: <span class="text-gold-400 font-bold">+2</span> · 121%+: <span class="text-gold-400 font-bold">+3</span>
+            </li>
+            <li class="p-2.5 rounded-xl bg-white/5">
+              <strong class="text-white block">Cumplimiento Categorías (máx. +5):</strong>
+              Refrigeración: <span class="text-gold-400 font-bold">+1</span> · Lavado: <span class="text-gold-400 font-bold">+2</span> · Secado: <span class="text-gold-400 font-bold">+2</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Jefes y Supervisores Rules -->
+        <div class="bg-carbon/80 border border-white/10 rounded-2xl p-4 flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <span class="font-display font-extrabold text-base text-gold-400">2. Jefes y Supervisores</span>
+            <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-gold-500/20 text-gold-400">Máx. 6 cupones</span>
+          </div>
+          <ul class="text-xs text-gray-300 space-y-2 leading-relaxed">
+            <li class="p-2.5 rounded-xl bg-white/5">
+              <strong class="text-white block">Resultado de la Agencia (máx. +3):</strong>
+              Alcanza 100% Venta $: <span class="text-gold-400 font-bold">+2 cupones</span><br/>
+              Sobrecumple cualquier % &gt; 100%: <span class="text-gold-400 font-bold">+1 cupón adicional</span>
+            </li>
+            <li class="p-2.5 rounded-xl bg-white/5">
+              <strong class="text-white block">Desarrollo del Equipo (máx. +3, no acumulable):</strong>
+              ≥ 60% vendedores cumplen: <span class="text-gold-400 font-bold">+1</span><br/>
+              ≥ 70% vendedores cumplen: <span class="text-gold-400 font-bold">+2</span><br/>
+              100% vendedores cumplen: <span class="text-gold-400 font-bold">+3</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-6 flex justify-end">
+        <button onclick="closeRulesModal()" class="px-6 py-2.5 rounded-xl bg-gold-500 hover:bg-gold-400 text-carbon font-display font-bold text-sm transition cursor-pointer">
+          Entendido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: EDIT PARTICIPANT NAME MODAL -->
+  <div id="editNameModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="animate-modal-pop w-full max-w-md bg-panel border border-gold-500/40 rounded-3xl p-6 shadow-2xl">
+      <h3 class="font-display font-extrabold text-lg text-white">Editar Participante</h3>
+      <p id="editAgencySubtitle" class="text-xs text-gold-400 font-semibold uppercase tracking-wider mt-0.5">AGENCIA ECOMMERCE</p>
+      
+      <div class="mt-4">
+        <label class="block text-xs text-gray-400 mb-1.5">Nombre completo del participante</label>
+        <input id="editNameInput" type="text" class="w-full px-3.5 py-2.5 rounded-xl bg-carbon border border-white/15 focus:border-gold-500 focus:outline-none text-sm text-white font-medium uppercase" placeholder="Ingrese nombre completo..." />
+      </div>
+
+      <div class="flex items-center justify-end gap-2.5 mt-6">
+        <button onclick="closeEditModal()" class="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 text-xs font-semibold text-gray-300 transition cursor-pointer">
+          Cancelar
+        </button>
+        <button onclick="saveEditedName()" class="px-5 py-2 rounded-xl bg-gold-500 hover:bg-gold-400 text-carbon font-display font-bold text-xs transition cursor-pointer">
+          Guardar Cambios
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPLICATION LOGIC -->
+  <script>
+    /**
+     * DISTINCT HIGH-CONTRAST PALETTE FOR WHEEL SLICES
+     * Designed for maximum legibility against white/dark text and golden borders.
+     */
+    const SLICE_PALETTE = [
+      '#004F9F', // Whirlpool Royal Blue
+      '#D97706', // Championship Amber
+      '#0F766E', // Deep Teal
+      '#B91C1C', // Crimson Red
+      '#4338CA', // Indigo
+      '#047857', // Emerald Green
+      '#9333EA', // Royal Purple
+      '#C2410C', // Burnt Orange
+      '#0369A1', // Ocean Blue
+      '#BE185D', // Magenta Rose
+      '#15803D', // Forest Green
+      '#6D28D9', // Deep Violet
+      '#B45309', // Bronze Gold
+      '#1D4ED8', // Cobalt Blue
+      '#9F1239', // Ruby
+      '#0E7490'  // Cyan Slate
+    ];
+
+    /**
+     * OFFICIAL PRE-LOADED DATASETS
+     */
+    const OFFICIAL_DATA = {
+      vendedores: [
+        { id: 'v1', name: 'ANDRADE TOBAR BYRON FABIAN', agency: 'QUITO', coupons: 9, detail: 'Máximo acumulado · 9 cupones' },
+        { id: 'v2', name: 'CHIRIBOGA MACIAS ANA CAMILA', agency: 'QUITO', coupons: 9, detail: 'Máximo acumulado · 9 cupones' },
+        { id: 'v3', name: 'GUAYLLA PROAÑO CARMEN ALEXANDRA', agency: 'RIOBAMBA', coupons: 8, detail: '8 cupones acumulados' },
+        { id: 'v4', name: 'DELGADO MURILLO MANUEL ISIDRO', agency: 'GUAYAQUIL', coupons: 8, detail: '8 cupones acumulados' },
+        { id: 'v5', name: 'CERCADO ECHEVERRIA MONICA CECILIA', agency: 'GUAYAQUIL', coupons: 8, detail: '8 cupones acumulados' },
+        { id: 'v6', name: 'IÑIGUEZ PALACIOS IVAN ANDRES', agency: 'LOJA', coupons: 8, detail: '8 cupones acumulados' },
+        { id: 'v7', name: 'PONCE DAVALOS JUAN CARLOS', agency: 'QUITO', coupons: 7, detail: '7 cupones acumulados' },
+        { id: 'v8', name: 'ARCE ALVARADO MARCO BOLIVAR', agency: 'CUENCA', coupons: 7, detail: '7 cupones acumulados' },
+        { id: 'v9', name: 'GUERRA ESPINOSA CRISTIAN RICARDO', agency: 'QUITO', coupons: 7, detail: '7 cupones acumulados' },
+        { id: 'v10', name: 'GONZALEZ VEGA PABLO ANDRES', agency: 'ECOMMERCE', coupons: 6, detail: '6 cupones acumulados' },
+        { id: 'v11', name: 'ESPINOZA ARIAS SAMANTHA GISELLE', agency: 'MACHALA', coupons: 6, detail: '6 cupones acumulados' },
+        { id: 'v12', name: 'VALDEZ AGUIRRE ENUA MELISSA', agency: 'MACHALA', coupons: 6, detail: '6 cupones acumulados' },
+        { id: 'v13', name: 'BERRUZ MEDINA KEVIN ROLANDO', agency: 'GUAYAQUIL', coupons: 6, detail: '6 cupones acumulados' },
+        { id: 'v14', name: 'BUSTE CARABAJO MAYRA ALEJANDRA', agency: 'GUAYAQUIL', coupons: 5, detail: '5 cupones acumulados' },
+        { id: 'v15', name: 'MADRID LOPEZ RODRIGO JOSE', agency: 'CUENCA', coupons: 2, detail: '2 cupones acumulados' },
+        { id: 'v16', name: 'GUEVARA JIMENEZ LORENA DEL CARMEN', agency: 'RIOBAMBA', coupons: 2, detail: '2 cupones acumulados' }
+      ],
+      jefes: [
+        { id: 'j1', name: 'JUAN VIVAR', agency: 'CUENCA', coupons: 6, detail: 'Agencia 123.4% (+3) · Equipo 2/2 (+3)' },
+        { id: 'j2', name: 'GABRIEL RODRIGUEZ', agency: 'QUITO', coupons: 4, detail: 'Agencia 132.5% (+3) · Equipo 4/6 (+1)' },
+        { id: 'j3', name: 'WALBERTO MEDINA', agency: 'RIOBAMBA', coupons: 4, detail: 'Agencia 139.6% (+3) · Equipo 2/3 (+1)' },
+        { id: 'j4', name: 'LORENA CASTILLO', agency: 'GUAYAQUIL', coupons: 3, detail: 'Agencia 114.8% (+3) · Equipo 4/8 (+0)' },
+        { id: 'j5', name: 'SANTIAGO VELEZ', agency: 'LOJA', coupons: 3, detail: 'Agencia 104.2% (+3) · Equipo 1/2 (+0)' },
+        { id: 'j6', name: 'SIN PARTICIPANTE ASIGNADO', agency: 'ECOMMERCE', coupons: 3, detail: 'Agencia 134.3% (+3) · Equipo 1/2 (+0)' },
+        { id: 'j7', name: 'JORGE MOROCHO', agency: 'MACHALA', coupons: 0, detail: 'Agencia 92.5% · No alcanzó presupuesto' }
+      ]
+    };
+
+    /**
+     * APPLICATION STATE
+     */
+    const state = {
+      activeCategory: 'vendedores', // 'vendedores' | 'jefes'
+      distributionMode: 'interleaved', // 'interleaved' | 'grouped'
+      soundEnabled: true,
+      isSpinning: false,
+      currentRotation: 0, // in radians
+      lastTickIndex: -1,
+      slots: [], // Array of individual coupon slices on the wheel
+      participants: {
+        vendedores: [],
+        jefes: []
+      },
+      winnersHistory: [],
+      lastWinnerSlot: null,
+      editingParticipantId: null
+    };
+
+    // Clone official data with assigned colors
+    function initData() {
+      ['vendedores', 'jefes'].forEach(cat => {
+        state.participants[cat] = OFFICIAL_DATA[cat].map((item, idx) => ({
+          ...item,
+          color: SLICE_PALETTE[idx % SLICE_PALETTE.length]
+        }));
+      });
+    }
+
+    /**
+     * FORMAT SHORT NAME FOR RADIAL WHEEL TEXT
+     * Converts "ANDRADE TOBAR BYRON FABIAN" -> "ANDRADE BYRON"
+     * Keeps 2-word names like "JUAN VIVAR" intact.
+     */
+    function getWheelDisplayName(fullName) {
+      const clean = fullName.trim().toUpperCase();
+      if (clean === 'SIN PARTICIPANTE ASIGNADO') return 'ECOMMERCE (S/A)';
+      const parts = clean.split(/\s+/);
+      if (parts.length >= 4) {
+        return `${parts[0]} ${parts[2]}`;
+      }
+      if (parts.length === 3) {
+        return `${parts[0]} ${parts[2]}`;
+      }
+      return clean;
+    }
+
+    /**
+     * BUILD WEIGHTED WHEEL SLOTS (1 COUPON = 1 INDIVIDUAL SLICE)
+     */
+    function buildSlots(customShuffle = false) {
+      const list = state.participants[state.activeCategory].filter(p => p.coupons > 0);
+      let slots = [];
+
+      if (customShuffle) {
+        // Create all individual coupon tickets and Fisher-Yates shuffle them
+        list.forEach(p => {
+          for (let i = 1; i <= p.coupons; i++) {
+            slots.push({
+              participantId: p.id,
+              fullName: p.name,
+              shortName: getWheelDisplayName(p.name),
+              agency: p.agency,
+              color: p.color,
+              ticketNum: i,
+              totalTickets: p.coupons
+            });
+          }
+        });
+        for (let i = slots.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [slots[i], slots[j]] = [slots[j], slots[i]];
+        }
+      } else if (state.distributionMode === 'grouped') {
+        // Grouped: each participant's coupons sit consecutively
+        list.forEach(p => {
+          for (let i = 1; i <= p.coupons; i++) {
+            slots.push({
+              participantId: p.id,
+              fullName: p.name,
+              shortName: getWheelDisplayName(p.name),
+              agency: p.agency,
+              color: p.color,
+              ticketNum: i,
+              totalTickets: p.coupons
+            });
+          }
+        });
+      } else {
+        // Interleaved (Tómbola): distribute each person's coupons evenly across the wheel
+        // using fractional spacing so no two identical names cluster together unnecessarily
+        const weightedBuckets = list.map(p => {
+          const items = [];
+          for (let i = 1; i <= p.coupons; i++) {
+            items.push({
+              participantId: p.id,
+              fullName: p.name,
+              shortName: getWheelDisplayName(p.name),
+              agency: p.agency,
+              color: p.color,
+              ticketNum: i,
+              totalTickets: p.coupons,
+              priority: (i - 0.5) / p.coupons
+            });
+          }
+          return items;
+        });
+
+        const flat = weightedBuckets.flat();
+        flat.sort((a, b) => a.priority - b.priority);
+        slots = flat;
+      }
+
+      state.slots = slots;
+      updatePointerReadout();
+    }
+
+    /**
+     * WEB AUDIO API PROCEDURAL SOUND ENGINE (Zero external files)
+     */
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function playTickSound(speedRatio = 1) {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        // Crisp mechanical wooden/metallic click
+        osc.type = 'triangle';
+        const baseFreq = 680 + Math.min(320, speedRatio * 220);
+        osc.frequency.setValueAtTime(baseFreq, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.032);
+
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.035);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start();
+        osc.stop(ctx.currentTime + 0.036);
+      } catch (e) {
+        // Ignore audio errors if blocked by browser autoplay policy
+      }
+    }
+
+    function playFanfareSound() {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+
+        // Triumphant brass-like major chord arpeggio (C5 - E5 - G5 - C6)
+        const notes = [523.25, 659.25, 783.99, 1046.50];
+        notes.forEach((freq, idx) => {
+          const startTime = ctx.currentTime + idx * 0.11;
+          const duration = idx === notes.length - 1 ? 0.95 : 0.35;
+
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, startTime);
+
+          // Lowpass filter for warm brass tone
+          const filter = ctx.createBiquadFilter();
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(2400, startTime);
+
+          gain.gain.setValueAtTime(0.001, startTime);
+          gain.gain.linearRampToValueAtTime(0.16, startTime + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(ctx.destination);
+
+          osc.start(startTime);
+          osc.stop(startTime + duration + 0.02);
+        });
+      } catch (e) {}
+    }
+
+    /**
+     * HIGH-DPI CANVAS WHEEL RENDERING
+     */
+    const wheelCanvas = document.getElementById('wheelCanvas');
+    const wheelCtx = wheelCanvas.getContext('2d');
+
+    function resizeWheelCanvas() {
+      const wrapper = document.getElementById('wheelWrapper');
+      const rect = wrapper.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      const size = Math.max(280, Math.floor(rect.width));
+
+      wheelCanvas.width = size * dpr;
+      wheelCanvas.height = size * dpr;
+      wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      drawWheel();
+    }
+
+    function drawWheel() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+      const size = wheelCanvas.width / dpr;
+      const cx = size / 2;
+      const cy = size / 2;
+      const outerRadius = size / 2 - 10;
+      const rimWidth = Math.max(12, size * 0.028);
+      const wheelRadius = outerRadius - rimWidth;
+
+      wheelCtx.clearRect(0, 0, size, size);
+
+      // 1. Outer Metallic Championship Bezel
+      const bezelGrad = wheelCtx.createLinearGradient(0, 0, size, size);
+      bezelGrad.addColorStop(0, '#FFF3B0');
+      bezelGrad.addColorStop(0.3, '#FFC700');
+      bezelGrad.addColorStop(0.7, '#B45309');
+      bezelGrad.addColorStop(1, '#F59E0B');
+
+      wheelCtx.save();
+      wheelCtx.beginPath();
+      wheelCtx.arc(cx, cy, outerRadius, 0, Math.PI * 2);
+      wheelCtx.fillStyle = bezelGrad;
+      wheelCtx.fill();
+
+      // Inner dark ring shadow
+      wheelCtx.beginPath();
+      wheelCtx.arc(cx, cy, wheelRadius + 2, 0, Math.PI * 2);
+      wheelCtx.fillStyle = '#090A0F';
+      wheelCtx.fill();
+      wheelCtx.restore();
+
+      const total = state.slots.length;
+
+      // Empty fallback state
+      if (total === 0) {
+        wheelCtx.beginPath();
+        wheelCtx.arc(cx, cy, wheelRadius, 0, Math.PI * 2);
+        wheelCtx.fillStyle = '#12141D';
+        wheelCtx.fill();
+        wheelCtx.fillStyle = '#9CA3AF';
+        wheelCtx.font = 'bold 14px Inter, sans-serif';
+        wheelCtx.textAlign = 'center';
+        wheelCtx.fillText('Agrega al menos 1 cupón para girar', cx, cy + 50);
+        return;
+      }
+
+      const arc = (Math.PI * 2) / total;
+      // Top pointer is at -Math.PI / 2 (12 o'clock)
+      const baseOffset = -Math.PI / 2 + state.currentRotation;
+
+      // Dynamic font sizing based on number of slices (104 vs 23)
+      const fontSize = total > 70
+        ? Math.max(7.2, wheelRadius * 0.032)
+        : total > 35
+          ? Math.max(9.5, wheelRadius * 0.042)
+          : Math.max(12, wheelRadius * 0.052);
+
+      // 2. Draw Each Coupon Slice
+      for (let i = 0; i < total; i++) {
+        const slot = state.slots[i];
+        const startAngle = baseOffset + i * arc;
+        const endAngle = startAngle + arc;
+        const midAngle = startAngle + arc / 2;
+
+        wheelCtx.beginPath();
+        wheelCtx.moveTo(cx, cy);
+        wheelCtx.arc(cx, cy, wheelRadius, startAngle, endAngle);
+        wheelCtx.closePath();
+
+        wheelCtx.fillStyle = slot.color;
+        wheelCtx.fill();
+
+        // Crisp separator border
+        wheelCtx.lineWidth = total > 60 ? 0.85 : 1.5;
+        wheelCtx.strokeStyle = 'rgba(255, 255, 255, 0.32)';
+        wheelCtx.stroke();
+
+        // Radial Label: "ANDRADE BYRON · #1/9"
+        wheelCtx.save();
+        wheelCtx.translate(cx, cy);
+        wheelCtx.rotate(midAngle);
+
+        wheelCtx.textAlign = 'right';
+        wheelCtx.textBaseline = 'middle';
+        wheelCtx.font = `700 ${fontSize}px Inter, sans-serif`;
+
+        const label = `${slot.shortName} · #${slot.ticketNum}/${slot.totalTickets}`;
+        const textRadius = wheelRadius - (total > 60 ? 11 : 16);
+
+        // Subtle dark text shadow for high contrast on any slice color
+        wheelCtx.fillStyle = 'rgba(0, 0, 0, 0.65)';
+        wheelCtx.fillText(label, textRadius + 0.8, 0.8);
+
+        wheelCtx.fillStyle = '#FFFFFF';
+        wheelCtx.fillText(label, textRadius, 0);
+        wheelCtx.restore();
+      }
+
+      // 3. Draw Golden Metallic Pegs on Every Division
+      const pegRadius = total > 70 ? 2.2 : 3.4;
+      for (let i = 0; i < total; i++) {
+        const angle = baseOffset + i * arc;
+        const px = cx + Math.cos(angle) * (wheelRadius - 2);
+        const py = cy + Math.sin(angle) * (wheelRadius - 2);
+
+        wheelCtx.beginPath();
+        wheelCtx.arc(px, py, pegRadius, 0, Math.PI * 2);
+        wheelCtx.fillStyle = '#FFF3B0';
+        wheelCtx.fill();
+        wheelCtx.lineWidth = 0.8;
+        wheelCtx.strokeStyle = '#78350F';
+        wheelCtx.stroke();
+      }
+
+      // 4. Inner Center Ring Accent
+      const centerRingRadius = Math.max(48, size * 0.125);
+      wheelCtx.beginPath();
+      wheelCtx.arc(cx, cy, centerRingRadius, 0, Math.PI * 2);
+      wheelCtx.fillStyle = 'rgba(9, 10, 15, 0.55)';
+      wheelCtx.fill();
+    }
+
+    /**
+     * DETERMINE WHICH SLOT IS CURRENTLY UNDER THE TOP POINTER (-PI/2)
+     */
+    function getSlotIndexAtPointer(rotation) {
+      const total = state.slots.length;
+      if (total === 0) return -1;
+      const arc = (Math.PI * 2) / total;
+      // Normalize rotation into [0, 2*PI)
+      const normalized = ((rotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+      // Since slice 0 starts at -PI/2 + rotation, pointer at -PI/2 corresponds to angle (2*PI - normalized)
+      const pointerAngle = (Math.PI * 2 - normalized) % (Math.PI * 2);
+      return Math.floor(pointerAngle / arc) % total;
+    }
+
+    function updatePointerReadout() {
+      const readout = document.getElementById('live-pointer-readout');
+      const counter = document.getElementById('wheel-slot-counter');
+      const total = state.slots.length;
+
+      counter.textContent = `${total} CASILLAS`;
+
+      if (total === 0) {
+        readout.textContent = 'Sin casillas habilitadas en la ruleta';
+        return;
+      }
+
+      const idx = getSlotIndexAtPointer(state.currentRotation);
+      const slot = state.slots[idx];
+      if (slot) {
+        readout.textContent = `${slot.fullName} (${slot.agency}) · Cupón #${slot.ticketNum}/${slot.totalTickets}`;
+      }
+    }
+
+    function triggerPointerBounce() {
+      const pointer = document.getElementById('wheelPointer');
+      pointer.classList.remove('pointer-bounce');
+      void pointer.offsetWidth; // Force reflow
+      pointer.classList.add('pointer-bounce');
+    }
+
+    /**
+     * SPIN PHYSICS (7.5 to 9.0 seconds high-suspense deceleration)
+     */
+    function startSpin() {
+      if (state.isSpinning || state.slots.length === 0) return;
+
+      getAudioContext(); // Unlock audio on user gesture
+      state.isSpinning = true;
+      setControlsDisabled(true);
+
+      const total = state.slots.length;
+      const arc = (Math.PI * 2) / total;
+
+      // Pick exact winning slot using cryptographically strong randomness when available
+      let winningIndex;
+      if (window.crypto && window.crypto.getRandomValues) {
+        const array = new Uint32Array(1);
+        window.crypto.getRandomValues(array);
+        winningIndex = array[0] % total;
+      } else {
+        winningIndex = Math.floor(Math.random() * total);
+      }
+
+      // Compute exact target rotation so pointer lands safely inside winningIndex (avoiding exact border ambiguity)
+      const safeMargin = 0.18 + Math.random() * 0.64; // Land between 18% and 82% of the slice width
+      const desiredNormalized = (Math.PI * 2 - (winningIndex + safeMargin) * arc + Math.PI * 2) % (Math.PI * 2);
+      const currentNormalized = ((state.currentRotation % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+
+      let deltaAngle = desiredNormalized - currentNormalized;
+      if (deltaAngle < 0) deltaAngle += Math.PI * 2;
+
+      // Add 9 to 12 full dramatic revolutions
+      const extraSpins = (9 + Math.floor(Math.random() * 4)) * Math.PI * 2;
+      const totalRotationDelta = extraSpins + deltaAngle;
+
+      const startRotation = state.currentRotation;
+      const duration = 7800 + Math.random() * 1100; // 7.8s - 8.9s
+      const startTime = performance.now();
+
+      function animateFrame(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(elapsed / duration, 1);
+
+        // Quintic ease-out for prolonged, suspenseful final ticks
+        const easeOut = 1 - Math.pow(1 - t, 4.4);
+        state.currentRotation = startRotation + totalRotationDelta * easeOut;
+
+        drawWheel();
+        updatePointerReadout();
+
+        // Check peg crossing for mechanical tick & physical pointer bounce
+        const currentIdx = getSlotIndexAtPointer(state.currentRotation);
+        if (currentIdx !== state.lastTickIndex) {
+          state.lastTickIndex = currentIdx;
+          const speedRatio = Math.max(0.15, 1 - t);
+          playTickSound(speedRatio);
+          triggerPointerBounce();
+        }
+
+        if (t < 1) {
+          requestAnimationFrame(animateFrame);
+        } else {
+          // Finalize exact angle
+          state.currentRotation = startRotation + totalRotationDelta;
+          drawWheel();
+          updatePointerReadout();
+
+          state.isSpinning = false;
+          setControlsDisabled(false);
+
+          const finalIdx = getSlotIndexAtPointer(state.currentRotation);
+          const winnerSlot = state.slots[finalIdx];
+          if (winnerSlot) {
+            handleWinnerSelected(winnerSlot);
+          }
+        }
+      }
+
+      requestAnimationFrame(animateFrame);
+    }
+
+    function setControlsDisabled(disabled) {
+      document.getElementById('mainSpinBtn').disabled = disabled;
+      document.getElementById('centerSpinBtn').disabled = disabled;
+      document.getElementById('btn-shuffle').disabled = disabled;
+      document.getElementById('mainSpinBtnText').textContent = disabled ? 'GIRANDO RULETA...' : '¡GIRAR RULETA!';
+    }
+
+    /**
+     * WINNER CELEBRATION & HISTORY
+     */
+    function handleWinnerSelected(slot) {
+      state.lastWinnerSlot = slot;
+      const totalCoupons = state.slots.length;
+      const probability = ((slot.totalTickets / totalCoupons) * 100).toFixed(2);
+
+      // Populate Winner Modal
+      document.getElementById('winnerNameDisplay').textContent = slot.fullName;
+      document.getElementById('winnerAgencyDisplay').textContent = `AGENCIA ${slot.agency}`;
+      document.getElementById('winnerTicketDisplay').textContent = `Cupón ganador #${slot.ticketNum} de ${slot.totalTickets}`;
+      document.getElementById('winnerProbDisplay').textContent = `Probabilidad: ${probability}%`;
+
+      // Show Modal & Confetti & Fanfare
+      const modal = document.getElementById('winnerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      playFanfareSound();
+      startConfetti();
+
+      // Record in Winners History
+      const categoryLabel = state.activeCategory === 'vendedores' ? 'Vendedores' : 'Jefes/Sup.';
+      state.winnersHistory.unshift({
+        name: slot.fullName,
+        agency: slot.agency,
+        ticket: `#${slot.ticketNum}/${slot.totalTickets}`,
+        category: categoryLabel,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+      });
+      renderWinnersHistory();
+    }
+
+    function closeWinnerModal(removeWinnerFromWheel = false) {
+      const modal = document.getElementById('winnerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      stopConfetti();
+
+      if (removeWinnerFromWheel && state.lastWinnerSlot) {
+        const list = state.participants[state.activeCategory];
+        const target = list.find(p => p.id === state.lastWinnerSlot.participantId);
+        if (target) {
+          target.coupons = 0;
+          refreshAllViews();
+        }
+      }
+    }
+
+    function renderWinnersHistory() {
+      const container = document.getElementById('winnersHistoryContainer');
+      const listEl = document.getElementById('winnersHistoryList');
+
+      if (state.winnersHistory.length === 0) {
+        container.classList.add('hidden');
+        return;
+      }
+
+      container.classList.remove('hidden');
+      listEl.innerHTML = state.winnersHistory.map((w, idx) => `
+        <div class="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-carbon border border-gold-500/30">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-black px-1.5 py-0.2 bg-gold-500 text-carbon rounded">#${state.winnersHistory.length - idx}</span>
+              <span class="font-bold text-xs text-white truncate">${w.name}</span>
+            </div>
+            <span class="text-[11px] text-gray-400 block truncate">${w.agency} · ${w.category} · Cupón ${w.ticket}</span>
+          </div>
+          <span class="text-[10px] text-gold-400 font-semibold shrink-0">${w.time}</span>
+        </div>
+      `).join('');
+    }
+
+    function clearWinnersHistory() {
+      state.winnersHistory = [];
+      renderWinnersHistory();
+    }
+
+    /**
+     * PARTICIPANTS TABLE & REAL-TIME PROBABILITY CONTROLS
+     */
+    function renderParticipantsList() {
+      const listEl = document.getElementById('participantsList');
+      const query = document.getElementById('searchInput').value.trim().toLowerCase();
+      const allParticipants = state.participants[state.activeCategory];
+
+      const totalCoupons = allParticipants.reduce((sum, p) => sum + p.coupons, 0);
+      const activeCount = allParticipants.filter(p => p.coupons > 0).length;
+
+      // Update KPI stats
+      document.getElementById('stat-participants').textContent = activeCount;
+      document.getElementById('stat-coupons').textContent = totalCoupons;
+
+      // Update Tab subtitles dynamically
+      const vCoupons = state.participants.vendedores.reduce((s, p) => s + p.coupons, 0);
+      const vActive = state.participants.vendedores.filter(p => p.coupons > 0).length;
+      document.getElementById('subtitle-vendedores').textContent = `${vActive} participantes · ${vCoupons} cupones totales`;
+
+      const jCoupons = state.participants.jefes.reduce((s, p) => s + p.coupons, 0);
+      const jActive = state.participants.jefes.filter(p => p.coupons > 0).length;
+      document.getElementById('subtitle-jefes').textContent = `${state.participants.jefes.length} agencias (${jActive} habilitadas) · ${jCoupons} cupones totales`;
+
+      const filtered = allParticipants.filter(p =>
+        p.name.toLowerCase().includes(query) || p.agency.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-8 text-xs text-gray-400">No se encontraron participantes con "${query}"</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(p => {
+        const isDisabled = p.coupons <= 0;
+        const prob = totalCoupons > 0 ? ((p.coupons / totalCoupons) * 100).toFixed(2) : '0.00';
+
+        return `
+          <div class="group flex items-center justify-between gap-2.5 p-3 rounded-2xl border transition ${
+            isDisabled
+              ? 'bg-carbon/40 border-white/5 opacity-60'
+              : 'bg-carbon/90 border-white/10 hover:border-gold-500/40'
+          }">
+            <!-- Color Swatch & Name/Agency -->
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <div class="w-3.5 h-9 rounded-full shrink-0 shadow-sm border border-white/25" style="background-color: ${isDisabled ? '#374151' : p.color}"></div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-bold text-xs sm:text-[13px] text-white truncate" title="${p.name}">${p.name}</span>
+                  <button onclick="openEditModal('${p.id}')" class="opacity-60 hover:opacity-100 text-gray-400 hover:text-gold-400 p-0.5 transition cursor-pointer shrink-0" title="Editar nombre">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z" />
+                    </svg>
+                  </button>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                  <span class="px-2 py-0.5 rounded-md bg-whirlpool-blue/90 text-white font-bold text-[10px] tracking-wider uppercase">
+                    ${p.agency}
+                  </span>
+                  ${isDisabled
+                    ? `<span class="px-2 py-0.5 rounded-md bg-red-500/15 border border-red-500/30 text-red-300 font-semibold text-[10px]">0 cupones · No habilitado</span>`
+                    : `<span class="text-[11px] text-gray-400 truncate">${p.detail}</span>`
+                  }
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Controls: Stepper (- / +) & Exact Probability -->
+            <div class="flex items-center gap-2.5 shrink-0">
+              <div class="flex items-center bg-panel border border-white/10 rounded-xl p-0.5">
+                <button onclick="adjustCoupons('${p.id}', -1)" ${state.isSpinning || p.coupons <= 0 ? 'disabled' : ''} class="w-6 h-6 rounded-lg hover:bg-white/10 disabled:opacity-30 text-gray-300 font-bold text-sm flex items-center justify-center transition cursor-pointer">
+                  −
+                </button>
+                <span class="w-7 text-center font-display font-extrabold text-xs sm:text-sm ${isDisabled ? 'text-gray-500' : 'text-gold-400'}">
+                  ${p.coupons}
+                </span>
+                <button onclick="adjustCoupons('${p.id}', 1)" ${state.isSpinning ? 'disabled' : ''} class="w-6 h-6 rounded-lg hover:bg-white/10 disabled:opacity-30 text-gray-300 font-bold text-sm flex items-center justify-center transition cursor-pointer">
+                  +
+                </button>
+              </div>
+
+              <div class="w-14 text-right">
+                <span class="block font-display font-bold text-xs ${isDisabled ? 'text-gray-500' : 'text-white'}">${prob}%</span>
+                <span class="block text-[9px] uppercase tracking-wider text-gray-500">prob.</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function adjustCoupons(participantId, delta) {
+      if (state.isSpinning) return;
+      const list = state.participants[state.activeCategory];
+      const item = list.find(p => p.id === participantId);
+      if (!item) return;
+
+      item.coupons = Math.max(0, Math.min(25, item.coupons + delta));
+      refreshAllViews();
+    }
+
+    function refreshAllViews(customShuffle = false) {
+      buildSlots(customShuffle);
+      drawWheel();
+      renderParticipantsList();
+    }
+
+    /**
+     * CATEGORY SWITCHING & UI CONTROLS
+     */
+    function switchCategory(category) {
+      if (state.isSpinning || state.activeCategory === category) return;
+      state.activeCategory = category;
+      state.currentRotation = 0;
+      state.lastTickIndex = -1;
+
+      const tabV = document.getElementById('tab-vendedores');
+      const tabJ = document.getElementById('tab-jefes');
+      const iconV = document.getElementById('tab-vendedores-icon');
+      const iconJ = document.getElementById('tab-jefes-icon');
+      const badgeV = document.getElementById('badge-vendedores-active');
+      const badgeJ = document.getElementById('badge-jefes-active');
+
+      if (category === 'vendedores') {
+        tabV.className = 'group relative flex items-center justify-between p-4 rounded-2xl transition-all duration-200 cursor-pointer text-left bg-panel gold-border-active shadow-gold-glow';
+        tabJ.className = 'group relative flex items-center justify-between p-4 rounded-2xl transition-all duration-200 cursor-pointer text-left bg-panel/60 border border-white/10 hover:border-gold-500/40';
+        iconV.className = 'w-12 h-12 rounded-xl bg-gold-500 text-carbon flex items-center justify-center font-display font-black text-lg shadow-md transition-colors';
+        iconJ.className = 'w-12 h-12 rounded-xl bg-white/10 text-gray-300 group-hover:text-gold-400 flex items-center justify-center font-display font-black text-lg transition-colors';
+        badgeV.classList.remove('hidden');
+        badgeJ.classList.add('hidden');
+        document.getElementById('panel-title').textContent = 'Vendedores Oficiales · Cupones';
+      } else {
+        tabJ.className = 'group relative flex items-center justify-between p-4 rounded-2xl transition-all duration-200 cursor-pointer text-left bg-panel gold-border-active shadow-gold-glow';
+        tabV.className = 'group relative flex items-center justify-between p-4 rounded-2xl transition-all duration-200 cursor-pointer text-left bg-panel/60 border border-white/10 hover:border-gold-500/40';
+        iconJ.className = 'w-12 h-12 rounded-xl bg-gold-500 text-carbon flex items-center justify-center font-display font-black text-lg shadow-md transition-colors';
+        iconV.className = 'w-12 h-12 rounded-xl bg-white/10 text-gray-300 group-hover:text-gold-400 flex items-center justify-center font-display font-black text-lg transition-colors';
+        badgeJ.classList.remove('hidden');
+        badgeV.classList.add('hidden');
+        document.getElementById('panel-title').textContent = 'Jefes y Supervisores · Agencias';
+      }
+
+      refreshAllViews();
+    }
+
+    function setDistributionMode(mode) {
+      if (state.isSpinning) return;
+      state.distributionMode = mode;
+
+      const btnInter = document.getElementById('mode-interleaved');
+      const btnGroup = document.getElementById('mode-grouped');
+
+      if (mode === 'interleaved') {
+        btnInter.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-gold-500 text-carbon shadow';
+        btnGroup.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition cursor-pointer';
+      } else {
+        btnGroup.className = 'px-3 py-1.5 rounded-lg text-xs font-bold transition cursor-pointer bg-gold-500 text-carbon shadow';
+        btnInter.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold text-gray-400 hover:text-white transition cursor-pointer';
+      }
+
+      refreshAllViews(false);
+    }
+
+    function shuffleWheelSlots() {
+      if (state.isSpinning || state.slots.length === 0) return;
+      playTickSound(1.3);
+      buildSlots(true);
+      drawWheel();
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('icon-sound-on').classList.toggle('hidden', !state.soundEnabled);
+      document.getElementById('icon-sound-off').classList.toggle('hidden', state.soundEnabled);
+      document.getElementById('label-sound').textContent = state.soundEnabled ? 'Sonido ON' : 'Silencio';
+      document.getElementById('btn-sound').classList.toggle('text-gold-400', state.soundEnabled);
+      document.getElementById('btn-sound').classList.toggle('text-gray-400', !state.soundEnabled);
+
+      if (state.soundEnabled) {
+        getAudioContext();
+        playTickSound(1.1);
+      }
+    }
+
+    function restoreOfficialData() {
+      if (state.isSpinning) return;
+      initData();
+      state.currentRotation = 0;
+      refreshAllViews(false);
+    }
+
+    /**
+     * MODALS: RULES & EDIT PARTICIPANT NAME
+     */
+    function openRulesModal() {
+      const m = document.getElementById('rulesModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+
+    function closeRulesModal() {
+      const m = document.getElementById('rulesModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function openEditModal(participantId) {
+      if (state.isSpinning) return;
+      const item = state.participants[state.activeCategory].find(p => p.id === participantId);
+      if (!item) return;
+
+      state.editingParticipantId = participantId;
+      document.getElementById('editAgencySubtitle').textContent = `AGENCIA ${item.agency} · ${item.coupons} CUPONES`;
+      const input = document.getElementById('editNameInput');
+      input.value = item.name;
+
+      const m = document.getElementById('editNameModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeEditModal() {
+      const m = document.getElementById('editNameModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+      state.editingParticipantId = null;
+    }
+
+    function saveEditedName() {
+      if (!state.editingParticipantId) return;
+      const newName = document.getElementById('editNameInput').value.trim().toUpperCase();
+      if (newName.length > 0) {
+        const item = state.participants[state.activeCategory].find(p => p.id === state.editingParticipantId);
+        if (item) {
+          item.name = newName;
+          refreshAllViews(false);
+        }
+      }
+      closeEditModal();
+    }
+
+    /**
+     * CELEBRATORY GOLDEN & WHITE CONFETTI ENGINE
+     */
+    let confettiAnimId = null;
+    let confettiParticles = [];
+
+    function startConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      canvas.classList.remove('hidden');
+
+      const colors = ['#FFC700', '#FFF3B0', '#FFFFFF', '#F59E0B', '#0073E6'];
+      confettiParticles = Array.from({ length: 150 }, () => ({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height - canvas.height,
+        w: 6 + Math.random() * 8,
+        h: 4 + Math.random() * 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        speedY: 2.5 + Math.random() * 4.5,
+        speedX: -1.8 + Math.random() * 3.6,
+        angle: Math.random() * Math.PI * 2,
+        spin: -0.1 + Math.random() * 0.2
+      }));
+
+      function renderConfetti() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        confettiParticles.forEach(p => {
+          p.y += p.speedY;
+          p.x += p.speedX;
+          p.angle += p.spin;
+          if (p.y > canvas.height) {
+            p.y = -15;
+            p.x = Math.random() * canvas.width;
+          }
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+          ctx.restore();
+        });
+        confettiAnimId = requestAnimationFrame(renderConfetti);
+      }
+
+      renderConfetti();
+    }
+
+    function stopConfetti() {
+      if (confettiAnimId) {
+        cancelAnimationFrame(confettiAnimId);
+        confettiAnimId = null;
+      }
+      const canvas = document.getElementById('confettiCanvas');
+      canvas.classList.add('hidden');
+    }
+
+    /**
+     * KEYBOARD SHORTCUTS & RESPONSIVE LISTENERS
+     */
+    window.addEventListener('keydown', (e) => {
+      // Allow Enter key inside Edit Modal
+      if (e.key === 'Enter' && !document.getElementById('editNameModal').classList.contains('hidden')) {
+        saveEditedName();
+        return;
+      }
+      // Escape closes open modals
+      if (e.key === 'Escape') {
+        closeRulesModal();
+        closeEditModal();
+        return;
+      }
+      // Spacebar spins wheel when not typing in an input or viewing a modal
+      const activeTag = document.activeElement ? document.activeElement.tagName : '';
+      const anyModalOpen =
+        !document.getElementById('winnerModal').classList.contains('hidden') ||
+        !document.getElementById('rulesModal').classList.contains('hidden') ||
+        !document.getElementById('editNameModal').classList.contains('hidden');
+
+      if (e.code === 'Space' && activeTag !== 'INPUT' && !anyModalOpen) {
+        e.preventDefault();
+        startSpin();
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      resizeWheelCanvas();
+    });
+
+    window.onload = function () {
+      initData();
+      buildSlots(false);
+      renderParticipantsList();
+      resizeWheelCanvas();
+    };
+  </script>
+</body>
+</html>
